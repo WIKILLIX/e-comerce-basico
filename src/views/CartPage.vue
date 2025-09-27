@@ -14,7 +14,7 @@
             </ion-toolbar>
         </ion-header>
 
-        <ion-content class="ion-padding">
+        <ion-content class="ion-padding ion-page-cart">
             <div v-if="cartStore.cartItems.length === 0" class="empty-cart">
                 <ion-icon :icon="cartOutline" size="large" color="medium"></ion-icon>
                 <h2>Tu carrito está vacío</h2>
@@ -99,7 +99,6 @@
 
 <script setup>
 import { useCartStore } from '@/stores/cart.ts'
-import { useProductsStore } from '@/stores/products.ts'
 import { cartOutline, trashOutline, addOutline, removeOutline } from 'ionicons/icons'
 import {
     IonPage,
@@ -127,7 +126,6 @@ import {
 } from '@ionic/vue'
 
 const cartStore = useCartStore()
-const productsStore = useProductsStore()
 
 const formatPrice = (price) => {
     return 'COP ' + price.toLocaleString('es-CO')
@@ -204,6 +202,7 @@ const proceedToCheckout = async () => {
 .empty-cart {
     text-align: center;
     padding: 60px 20px;
+    background-color: var(--ion-color-light);
 }
 
 .empty-cart ion-icon {
@@ -268,5 +267,10 @@ ion-thumbnail {
 
 ion-thumbnail img {
     object-fit: cover;
+}
+
+.ion-page-cart {
+    --background: none;
+    background: url('/public/img/llaveros_artesanales_v2.jpg') no-repeat center center / cover;
 }
 </style>

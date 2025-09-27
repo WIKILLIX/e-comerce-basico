@@ -17,7 +17,7 @@
                 </ion-toolbar>
             </ion-header>
 
-            <ion-content class="ion-padding">
+            <ion-content class="ion-padding ion-page-products">
                 <ion-grid class="ion-margin-top">
                     <ion-row>
                         <ion-col size="12" size-md="6" size-lg="2" v-for="product in products" :key="product.id">
@@ -162,5 +162,10 @@ ion-badge {
     right: -6px;
     min-width: 20px;
     height: 20px;
+}
+
+.ion-page-products {
+    --background: none;
+    background: url('/public/img/llaveros_artesanales.jpg') no-repeat center center / cover;
 }
 </style>
