@@ -1,0 +1,7 @@
+{
+  "name": "tiendaArtesanal",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "vue-vite"
+}
