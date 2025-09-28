@@ -166,6 +166,6 @@ ion-badge {
 
 .ion-page-products {
     --background: none;
-    background: url('/public/img/llaveros_artesanales.jpg') no-repeat center center / cover;
+    background: url('/img/llaveros_artesanales.jpg') no-repeat center center / cover;
 }
 </style>

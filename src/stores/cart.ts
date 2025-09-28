@@ -3,6 +3,7 @@ import { ref, computed } from 'vue'
 import { Preferences } from '@capacitor/preferences'
 import { Product } from '@/interfaces/Index'
 import { useProductsStore } from './products'
+import { useAuthStore } from './auth'
 
 export interface CartItem extends Product {
     quantity: number
@@ -13,6 +14,7 @@ export const useCartStore = defineStore('cart', () => {
     const items = ref<CartItem[]>([])
     const loading = ref<boolean>(false)
     const error = ref<string | null>(null)
+    const authStore = useAuthStore()
 
     const cartItems = computed(() => items.value)
     
@@ -98,7 +100,7 @@ export const useCartStore = defineStore('cart', () => {
             error.value = null
             
             await Preferences.set({
-                key: 'shopping_cart',
+                key: 'shopping_cart_' + authStore.getUser?.id,
                 value: JSON.stringify(items.value)
             })
         } catch (err) {
@@ -115,7 +117,8 @@ export const useCartStore = defineStore('cart', () => {
             loading.value = true
             error.value = null
             
-            const result = await Preferences.get({ key: 'shopping_cart' })
+            const result = await Preferences.get({ key: 'shopping_cart_' + authStore.getUser?.id })
+
             if (result.value) {
                 items.value = JSON.parse(result.value) as CartItem[]
                 

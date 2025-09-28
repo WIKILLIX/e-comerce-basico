@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from '@ionic/vue-router';
 import { RouteRecordRaw } from 'vue-router';
+import { useAuthStore } from '@/stores/auth'
 import LoginPage from '@/views/auth/LoginPage.vue'
 import RegisterPage from '@/views/auth/RegisterPage.vue'
 import ProductsPage from '../views/ProductsPage.vue'
@@ -50,7 +51,6 @@ const router = createRouter({
 })
 
 router.beforeEach(async (to, from, next) => {
-    const { useAuthStore } = await import('@/stores/auth')
     const authStore = useAuthStore()
     
     if (!authStore.isAuthenticated) {

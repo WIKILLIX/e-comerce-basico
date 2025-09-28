@@ -98,7 +98,9 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
 import { useCartStore } from '@/stores/cart.ts'
+import { useProductsStore } from '@/stores/products.ts'
 import { cartOutline, trashOutline, addOutline, removeOutline } from 'ionicons/icons'
 import {
     IonPage,
@@ -126,6 +128,7 @@ import {
 } from '@ionic/vue'
 
 const cartStore = useCartStore()
+const productsStore = useProductsStore()
 
 const formatPrice = (price) => {
     return 'COP ' + price.toLocaleString('es-CO')
@@ -164,6 +167,11 @@ const removeItem = async (productId) => {
 
     await alert.present()
 }
+
+onMounted(async () => {
+    await productsStore.loadProducts()
+    await cartStore.loadCart()
+})
 
 const clearCart = async () => {
     const actionSheet = await alertController.create({
@@ -271,6 +279,6 @@ ion-thumbnail img {
 
 .ion-page-cart {
     --background: none;
-    background: url('/public/img/llaveros_artesanales_v2.jpg') no-repeat center center / cover;
+    background: url('/img/llaveros_artesanales_v2.jpg') no-repeat center center / cover;
 }
 </style>
